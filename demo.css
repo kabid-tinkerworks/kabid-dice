@@ -1,0 +1,19 @@
+body {
+  margin: 0 auto;
+  max-width: 42rem;
+  padding: 2rem 1rem 16rem;
+  font:
+    1.15rem/1.7 Georgia,
+    serif;
+  color: #221c17;
+  background: #f6f1e6;
+}
+button {
+  font: inherit;
+  padding: 0.4rem 1rem;
+  margin: 0 0.4rem 0.4rem 0;
+  border: 1px solid #5b4a38;
+  border-radius: 0.4rem;
+  background: #fff;
+  cursor: pointer;
+}

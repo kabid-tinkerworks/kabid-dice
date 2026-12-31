@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Kabid Dice: Crystal 3D Narrated Dice with Physics</title>
+    <!-- This one line is the whole installation: the dice and the voice in one file. -->
+    <script src="dist/kabid-dice.all.min.js" data-scan="main" data-mode="click" defer></script>
+    <script src="demo.js" defer></script>
+    <link rel="stylesheet" href="demo.css" />
+  </head>
+  <body>
+    <h1>Kabid Dice</h1>
+    <main>
+      <p>The dragon breathes: 6d6 fire damage. Roll 1d20 + 5 to leap behind the pillar.</p>
+      <p>The spider bites for 7 (1d8 + 3) piercing damage plus 4 (1d8) poison damage.</p>
+    </main>
+    <h2>From code</h2>
+    <p>
+      <button type="button" data-roll="2d6 + 3">Two dice plus 3</button>
+      <button type="button" data-roll="4d6kh3">Keep the best three of four</button>
+      <button type="button" data-roll="1d20 adv">With advantage</button>
+      <button type="button" data-roll="8d6 fire">Fireball</button>
+    </p>
+    <p>
+      <label><input type="checkbox" id="voice" /> Narrate every roll</label><br />
+      <label><input type="checkbox" id="solid" /> Color-blind dice</label>
+    </p>
+    <p id="said" role="status"></p>
+  </body>
+</html>

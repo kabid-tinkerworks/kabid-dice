@@ -1,0 +1,130 @@
+/* The small dice in text and the canvas over the page. The class names are doubled where a rule must win over
+   the styles of the page. Colors and sizes can be set with --kdice-size, --kdice-focus and --kdice-total. */
+
+/* A die is a button. It is never smaller than 24 pixels, so that it can be hit with a finger. */
+.kdice .kdice-die.kdice-die {
+  all: unset;
+  box-sizing: border-box;
+  display: inline-block;
+  position: relative;
+  width: max(24px, var(--kdice-size, 1.5em));
+  height: max(24px, var(--kdice-size, 1.5em));
+  margin: 0 0.07em;
+  /* In the middle of the capital letters. The second line is for browsers that know their height. */
+  vertical-align: calc((0.7em - max(24px, var(--kdice-size, 1.5em))) / 2);
+  vertical-align: calc((1cap - max(24px, var(--kdice-size, 1.5em))) / 2);
+  line-height: 0;
+  cursor: pointer;
+  border-radius: 0.35em;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+.kdice .kdice-die.kdice-die:focus-visible {
+  outline: 3px solid var(--kdice-focus, #0047aa);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px #fff;
+  z-index: 1;
+}
+.kdice .kdice-die.kdice-die > span {
+  position: absolute;
+  inset: 0;
+}
+.kdice .kdice-die.kdice-die svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  fill: none;
+  stroke: none;
+  overflow: visible;
+}
+
+/* The text as it was written. It stays in the page for copying and searching, but takes no room. */
+.kdice .kdice-src.kdice-src {
+  font-size: 0;
+  letter-spacing: 0;
+}
+
+/* Rolls that show their notation keep it in sight. */
+.kdice[data-notation] .kdice-src.kdice-src {
+  font-size: inherit;
+  margin-inline-end: 0.2em;
+}
+
+/* The numbers behind the dice. */
+.kdice .kdice-total {
+  display: inline-block;
+  white-space: pre;
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+  color: var(--kdice-total, inherit);
+}
+.kdice .kdice-many {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Solid dice belong to the color-blind set, whose colors must not change. */
+@media (hover: hover) {
+  .kdice .kdice-die.kdice-die:hover svg:not([data-solid]) {
+    filter: brightness(1.1);
+  }
+}
+
+/* A new number comes in a little larger. */
+@media (prefers-reduced-motion: no-preference) {
+  .kdice [data-new] svg:not([data-solid]) .kdice-num {
+    animation: kdice-in 0.18s ease-out;
+    transform-origin: center;
+    transform-box: fill-box;
+  }
+}
+@keyframes kdice-in {
+  from {
+    transform: scale(1.35);
+  }
+}
+
+/* With forced colors the dice are line drawings in the colors of the system. */
+@media (forced-colors: active) {
+  .kdice .kdice-die.kdice-die:focus-visible {
+    outline-color: Highlight;
+    box-shadow: none;
+  }
+  .kdice-svg {
+    forced-color-adjust: none;
+  }
+  .kdice-svg .kdice-body,
+  .kdice-svg .kdice-facet {
+    fill: ButtonFace;
+    stroke: none;
+  }
+  .kdice-svg .kdice-edge {
+    stroke: ButtonText;
+    stroke-width: 1.6;
+  }
+  .kdice-svg .kdice-halo {
+    stroke: ButtonFace;
+  }
+  .kdice-svg .kdice-ink {
+    stroke: ButtonText;
+  }
+  .kdice-svg .kdice-mark {
+    fill: ButtonText;
+  }
+  .kdice-svg .kdice-strike {
+    stroke: ButtonText;
+  }
+}
+
+/* On paper there is only the text. */
+@media print {
+  .kdice .kdice-die.kdice-die,
+  .kdice-stage {
+    display: none;
+  }
+  .kdice .kdice-src.kdice-src {
+    font-size: inherit;
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "name": "kabid-dice",
+  "version": "1.10.0",
+  "description": "Crystal 3D Narrated Dice with Physics",
+  "license": "MIT",
+  "homepage": "https://kabid.com/dice/kit/",
+  "keywords": [
+    "dice",
+    "dice-roller",
+    "dice-notation",
+    "3d",
+    "webgl",
+    "physics",
+    "rpg",
+    "accessibility"
+  ],
+  "type": "module",
+  "main": "dist/kabid-dice.js",
+  "module": "dist/kabid-dice.mjs",
+  "exports": {
+    ".": {
+      "import": "./dist/kabid-dice.mjs",
+      "require": "./dist/kabid-dice.js"
+    },
+    "./dist/*": "./dist/*"
+  },
+  "files": [
+    "dist",
+    "src"
+  ],
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node build.mjs --check && node --test",
+    "format": "prettier --write build.mjs package.json \"src/*.js\" \"src/data/*.js\" src/style.css"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12",
+    "prettier": "3.10.3"
+  }
+}

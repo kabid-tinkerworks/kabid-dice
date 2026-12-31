@@ -1,0 +1,4 @@
+# The files in dist/ must stay byte for byte as built, or their hashes no longer fit.
+* text=auto eol=lf
+dist/* -text
+*.png binary
